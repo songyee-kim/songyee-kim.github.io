@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="container">
+    <ul class="footer-links">
+      {% if site.links.email != "" %}{% assign email_href = "mailto:" | append: site.links.email %}{% else %}{% assign email_href = "#" %}{% endif %}
+      <li><a href="{{ email_href }}">Email{% include icon-arrow.html %}</a></li>
+      <li><a href="{{ site.links.linkedin | default: '#' }}" target="_blank" rel="noopener">LinkedIn{% include icon-arrow.html %}</a></li>
+      <li><a href="{{ site.links.instagram | default: '#' }}" target="_blank" rel="noopener">Instagram{% include icon-arrow.html %}</a></li>
+    </ul>
+    <p class="copyright">© {{ site.time | date: '%Y' }} SONG YEE KIM. All rights reserved.</p>
+  </div>
+</footer>

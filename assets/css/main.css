@@ -1,0 +1,678 @@
+/* ==========================================================
+   색상: Figma Colors 의 회색 단계와 같은 이름이에요.
+   ========================================================== */
+:root {
+  --gray-0: #ffffff;
+  --gray-50: #fafafb;
+  --gray-100: #f4f4f5;
+  --gray-200: #e8e9eb;
+  --gray-300: #d5d6d9;
+  --gray-400: #a4a6ad;
+  --gray-500: #797d85;
+  --gray-600: #60646c;
+  --gray-700: #464a52;
+  --gray-800: #30343c;
+  --gray-900: #1c2027;
+
+  /* 역할별 색 (라이트 모드). 화면에서는 이 이름들을 써요. */
+  --c-bg: var(--gray-0);
+  --c-text: var(--gray-900);          /* 제목, 선택된 메뉴 */
+  --c-text-body: var(--gray-800);     /* 글 본문 */
+  --c-text-sub: var(--gray-500);      /* 작업물 설명 */
+  --c-text-muted: var(--gray-400);    /* 선택 안 된 메뉴, 날짜, 캡션 */
+  --c-hover: var(--gray-50);          /* 버튼 마우스 올림 배경 */
+  --c-surface: var(--gray-200);       /* 썸네일 자리 배경 */
+  --c-surface-cover: #eff1f3;         /* 글 대표 이미지 배경 */
+  --c-placeholder: #e0e0e0;           /* 글 속 이미지 자리 표시 */
+  --c-border: var(--gray-200);
+  --c-header-bg: rgba(255, 255, 255, 0.5);
+  --c-footer-bg: var(--gray-900);
+  color-scheme: light;
+
+  --font-en: "Outfit", "Pretendard Variable", Pretendard, sans-serif;
+  --font-ko: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --header-height: 72px;
+
+  /* 레이아웃 규칙
+     - 로고는 늘 화면 왼쪽 39px 에서 시작해요. 움직이지 않아요.
+     - 메뉴(Works 글자)는 사진 왼쪽 선에 맞춰요. 사진은 가운데 정렬이에요.
+     화면이 좁아지면 아래 순서로 양보해요.
+     1. 사진 좌우 여백이 줄어요. 그만큼 로고와 메뉴 간격도 줄어요.
+     2. 간격이 최소값에 닿으면 로고가 짧아져요(Songyee Kim > Songyee > Song). 최소 간격도 같이 바뀌어요.
+     3. 그래도 자리가 없으면 사진이 줄어요.
+     4. 휴대폰 폭에서는 메뉴가 햄버거로 들어가요. */
+  --content-max: 898px;    /* 사진과 본문의 최대 폭 */
+  --page-margin: 39px;     /* 화면 끝에서 로고 시작까지. 고정 */
+  --nav-pad: 12px;         /* 메뉴 배경 여백 */
+  --logo-w: 136px;         /* 지금 보이는 로고의 폭 */
+  --logo-nav-gap: 83px;    /* 로고 글자 끝에서 메뉴 버튼까지 최소 간격 */
+
+  /* 사진 왼쪽 여백 = "가운데 정렬 여백"과 "로고 + 최소 간격이 들어갈 여백" 중 큰 값 */
+  --side-min: calc(var(--page-margin) + var(--logo-w) + var(--logo-nav-gap) + var(--nav-pad));
+  --side: max(var(--side-min), calc((100% - var(--content-max)) / 2));
+}
+
+/* 다크 모드 색. Figma 에 아직 없어서 회색 단계를 뒤집어 만든 임시 값이에요.
+   해/달 버튼을 누르면 html 에 data-theme="dark" 가 붙어요. */
+:root[data-theme="dark"] {
+  --c-bg: var(--gray-900);
+  --c-text: var(--gray-50);
+  --c-text-body: var(--gray-200);
+  --c-text-sub: var(--gray-400);
+  --c-text-muted: var(--gray-500);
+  --c-hover: var(--gray-800);
+  --c-surface: var(--gray-800);
+  --c-surface-cover: var(--gray-800);
+  --c-placeholder: var(--gray-700);
+  --c-border: var(--gray-800);
+  --c-header-bg: rgba(28, 32, 39, 0.6);
+  --c-footer-bg: #13161b;
+  color-scheme: dark;
+}
+
+/* ==========================================================
+   기본
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 내용이 짧은 페이지에서도 푸터가 화면 맨 아래에 붙도록, 본문 영역이 남는 높이를 채워요. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-ko);
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-main {
+  flex: 1 0 auto;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+p,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+/* 본문 틀. 좌우 여백이 --side 만큼이라 사진 왼쪽이 늘 같은 선에 와요. */
+.container {
+  width: 100%;
+  padding-left: var(--side);
+  padding-right: var(--side);
+}
+
+/* ==========================================================
+   헤더
+   ========================================================== */
+/* 헤더 배경은 화면 끝까지 가요. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-height);
+  background: var(--c-header-bg);
+  -webkit-backdrop-filter: blur(11.2px);
+  backdrop-filter: blur(11.2px);
+}
+
+/* 로고는 왼쪽 여백에 고정. 메뉴는 사진 선에서 배경 여백만큼 왼쪽으로 당겨서 Works 글자를 사진 선에 맞춰요. */
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-left: var(--page-margin);
+  padding-right: var(--page-margin);
+}
+
+.site-nav {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--side) - var(--nav-pad));
+  transform: translateY(-50%);
+}
+
+.logo-mid,
+.logo-short {
+  display: none;
+}
+
+/* 해/달 버튼. 헤더 오른쪽 끝에 있어요. 라이트 모드에서는 달, 다크 모드에서는 해가 보여요. */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--c-text);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.theme-toggle:hover {
+  background: var(--c-hover);
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+/* 햄버거 버튼. 767 이하에서만 보여요. */
+.menu-toggle {
+  display: none;
+  justify-self: end;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  margin-right: -8px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: var(--c-hover);
+}
+
+.menu-toggle-bar {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+/* 열리면 X 모양으로 바뀌어요 */
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.site-logo,
+.nav-item {
+  font-family: var(--font-en);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.site-logo {
+  color: var(--c-text);
+  transition: color 0.15s;
+}
+
+.site-logo:hover {
+  color: var(--c-text-muted);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 22.4px;
+}
+
+.nav-item {
+  padding: 4px var(--nav-pad);
+  border-radius: 9px;
+  color: var(--c-text-muted);
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.nav-item.is-selected {
+  color: var(--c-text);
+}
+
+.nav-item:hover {
+  color: var(--c-text);
+  background: var(--c-hover);
+}
+
+/* ==========================================================
+   본문 영역
+   ========================================================== */
+.site-main {
+  padding: 32px 0 299px;
+}
+
+/* ==========================================================
+   작업물 목록 (Works)
+   ========================================================== */
+.work-list {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.work-thumb {
+  aspect-ratio: 898 / 505;
+  overflow: hidden;
+  background: var(--c-surface);
+}
+
+.work-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* 썸네일에 마우스를 올리면 이미지가 조금 커져요 */
+.work-card:hover .work-thumb img {
+  transform: scale(1.03);
+}
+
+.work-card.is-locked {
+  cursor: default;
+}
+
+.work-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.work-title {
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+}
+
+/* 한글 제목은 Pretendard SemiBold 를 써요. 작업물 파일에 title_lang: ko 를 넣으면 적용돼요. */
+.work-title.is-ko {
+  font-family: var(--font-ko);
+  font-weight: 600;
+}
+
+.work-summary {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--c-text-sub);
+}
+
+/* ==========================================================
+   블로그 글 상세 (Posts > Detail)
+   ========================================================== */
+.post-head {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  padding-top: 8px;
+}
+
+.post-cover {
+  aspect-ratio: 898 / 498;
+  overflow: hidden;
+  background: var(--c-surface-cover);
+}
+
+.post-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-title {
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+  word-break: keep-all;
+}
+
+.post-date {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--c-text-muted);
+}
+
+.post-body {
+  margin-top: 100px;
+  color: var(--c-text-body);
+  margin-bottom: -81px;
+}
+
+.post-body h2 {
+  margin: 120px 0 32px;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.post-body > h2:first-child {
+  margin-top: 0;
+}
+
+/* 글 파일에서 줄을 바꾸면 화면에서도 줄이 바뀌어요. 빈 줄은 문단 간격이에요. */
+.post-body p {
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.post-body p + p {
+  margin-top: 1.65em;
+}
+
+.post-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 32px 0;
+}
+
+.post-figure img {
+  width: 100%;
+}
+
+.figure-placeholder {
+  aspect-ratio: 898 / 529;
+  background: var(--c-placeholder);
+}
+
+.post-figure figcaption {
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+/* ==========================================================
+   임시 화면 (글 목록, 이력, 404). 디자인이 나오면 바꿔요.
+   ========================================================== */
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.post-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.post-list-title {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.post-list a:hover .post-list-title {
+  color: var(--c-text-sub);
+}
+
+.placeholder-note {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--c-text-sub);
+}
+
+.placeholder-note a {
+  text-decoration: underline;
+}
+
+/* ==========================================================
+   푸터
+   ========================================================== */
+.site-footer {
+  height: 220px;
+  padding-top: 37px;
+  background: var(--c-footer-bg);
+  font-family: var(--font-en);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: normal;
+  letter-spacing: -0.01em;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 42px;
+  color: var(--gray-300);
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.footer-links svg {
+  width: 16px;
+  height: 16px;
+  padding: 3.6px;
+}
+
+.footer-links a:hover {
+  color: var(--gray-400);
+}
+
+.copyright {
+  margin-top: 88px;
+  color: var(--gray-500);
+}
+
+/* ==========================================================
+   반응형. 숫자는 로고 폭을 재서 계산한 값이에요.
+   ========================================================== */
+
+/* 1437 이하: 로고 "Songyee", 최소 간격 110 */
+@media (max-width: 1437px) {
+  :root {
+    --logo-w: 90px;
+    --logo-nav-gap: 110px;
+  }
+
+  .logo-full {
+    display: none;
+  }
+
+  .logo-mid {
+    display: inline;
+  }
+}
+
+/* 1399 이하: 로고 "Song", 최소 간격 64. 1233 이하부터는 사진이 줄어들어요. */
+@media (max-width: 1399px) {
+  :root {
+    --logo-w: 53px;
+    --logo-nav-gap: 64px;
+  }
+
+  .logo-mid {
+    display: none;
+  }
+
+  .logo-short {
+    display: inline;
+  }
+}
+
+/* 767 이하 (휴대폰): 로고만 남기고 메뉴는 햄버거 안으로. 메뉴가 빠져서 로고는 전체 이름으로 보여요. */
+@media (max-width: 767px) {
+  :root {
+    --side: 16px;
+  }
+
+  .logo-full {
+    display: inline;
+  }
+
+  .logo-short {
+    display: none;
+  }
+
+  .header-inner {
+    justify-content: space-between;
+    padding-left: var(--side);
+    padding-right: var(--side);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* 열린 메뉴는 한 줄 전체가 하나의 큰 버튼이에요. 마우스를 올리면 줄 전체 배경이 바뀌어요. */
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+    background: var(--c-bg);
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav .nav-item {
+    padding: 12px var(--side);
+    border-radius: 0;
+  }
+
+  .site-main {
+    padding: 24px 0 120px;
+  }
+
+  .work-list {
+    gap: 64px;
+  }
+
+  .post-head {
+    gap: 24px;
+  }
+
+  .post-title {
+    font-size: 28px;
+  }
+
+  .post-date {
+    font-size: 16px;
+  }
+
+  .post-body {
+    margin-top: 56px;
+    margin-bottom: 0;
+  }
+
+  .post-body h2 {
+    margin-top: 72px;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+
+  .post-body p {
+    font-size: 17px;
+  }
+
+  .post-figure {
+    margin: 20px 0;
+  }
+
+  .site-footer {
+    height: auto;
+    padding: 32px 0 40px;
+  }
+
+  .footer-links {
+    gap: 28px;
+  }
+
+  .copyright {
+    margin-top: 40px;
+  }
+}

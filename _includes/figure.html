@@ -1,0 +1,15 @@
+{%- comment -%}
+  글 안에 이미지와 설명을 넣을 때 써요.
+  사용법: {% include figure.html src="/assets/images/posts/파일.jpg" caption="이미지 설명" %}
+  src 를 비우면 회색 자리 표시 상자가 나와요.
+{%- endcomment -%}
+<figure class="post-figure">
+  {%- if include.src -%}
+  <img src="{{ include.src | relative_url }}" alt="{{ include.caption | default: '' }}">
+  {%- else -%}
+  <div class="figure-placeholder" aria-hidden="true"></div>
+  {%- endif -%}
+  {%- if include.caption -%}
+  <figcaption>{{ include.caption }}</figcaption>
+  {%- endif -%}
+</figure>

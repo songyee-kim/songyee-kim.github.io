@@ -1,0 +1,18 @@
+---
+layout: default
+title: Posts
+nav: posts
+---
+{%- comment -%} 글 목록 화면은 아직 디자인 전이라 임시 모양이에요. {%- endcomment -%}
+<div class="container">
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <span class="post-list-title">{{ post.title }}</span>
+        <time class="post-date">{{ post.date | date: "%Y년 %-m월 %-d일" }}</time>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>

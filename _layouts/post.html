@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="container post">
+  <header class="post-head">
+    {% if page.cover %}
+    <div class="post-cover">
+      <img src="{{ page.cover | relative_url }}" alt="">
+    </div>
+    {% endif %}
+    <div class="post-title-group">
+      <h1 class="post-title">{{ page.title }}</h1>
+      <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+    </div>
+  </header>
+  <div class="post-body">
+    {{ content }}
+  </div>
+</article>

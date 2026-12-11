@@ -1,0 +1,24 @@
+---
+layout: default
+nav: works
+---
+<div class="container">
+  <ul class="work-list">
+    {% assign works = site.works | sort: "order" %}
+    {% for work in works %}
+    {%- comment -%} 자물쇠(locked: true)가 있으면 상세를 열 수 없어서 링크를 걸지 않아요. {%- endcomment -%}
+    {% if work.locked %}{% assign tag = "div" %}{% else %}{% assign tag = "a" %}{% endif %}
+    <li>
+      <{{ tag }} class="work-card{% if work.locked %} is-locked{% endif %}"{% unless work.locked %} href="{{ work.url | relative_url }}"{% endunless %}>
+        <div class="work-thumb">
+          <img src="{{ work.thumbnail | relative_url }}" alt="{{ work.title }} 대표 이미지"{% unless forloop.first %} loading="lazy"{% endunless %}>
+        </div>
+        <div class="work-text">
+          <h2 class="work-title{% if work.title_lang == "ko" %} is-ko{% endif %}">{{ work.title }}{% if work.locked %} <span aria-label="비공개">🔒</span>{% endif %}</h2>
+          <p class="work-summary">{{ work.summary }}</p>
+        </div>
+      </{{ tag }}>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
