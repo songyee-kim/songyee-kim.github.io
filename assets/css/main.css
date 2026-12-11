@@ -29,7 +29,7 @@
   --c-footer-bg: var(--gray-900);
   color-scheme: light;
 
-  --font-en: "Outfit", "Pretendard Variable", Pretendard, sans-serif;
+  --font-en: "Helvetica Neue", Helvetica, Arial, "Pretendard Variable", Pretendard, sans-serif;
   --font-ko: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
 
   --header-height: 72px;
